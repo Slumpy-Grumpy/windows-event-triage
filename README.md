@@ -41,6 +41,10 @@ It also explains 4688, 4726, 4104 and 7045.
 
 You can change the number of failures and the time window. Every finding gives the reason, a harmless explanation and next steps.
 
+## Tested on a real log
+
+Six failed sign-ins were made on purpose on my own PC. The tool found all 6 among 1,310 real events and raised no other finding. [See the result](results/README.md).
+
 ## Samples
 
 `samples/` holds six made-up logs, from a normal day that must raise nothing to a full attack.
