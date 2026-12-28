@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from sending anything anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Load Windows security events and see which ones belong together. Runs only in your browser.">
+<title>Windows Security Event Log Triage Tool</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><nav class="wrap" aria-label="Tools">
+  <a href="https://slumpy-grumpy.github.io/phishing-email-analyser/">Phishing emails</a>
+  <a href="https://slumpy-grumpy.github.io/network-traffic-triage/">Network traffic</a>
+  <a href="index.html" aria-current="page">Windows events</a>
+</nav></header>
+<main class="wrap">
+  <div class="intro">
+    <h1>Windows Security Event Log Triage Tool</h1>
+    <p>Load Windows security events and see which ones belong together, like many failed logons and then one that worked.</p>
+    <p class="private">Your event logs are analysed inside this browser. They are not uploaded, stored or sent to anyone.</p>
+  </div>
+  <section class="panel inputs" aria-labelledby="in-title">
+    <h2 id="in-title">Your events</h2>
+    <div class="drop" id="drop"><label for="file">Choose an Event Viewer CSV, or drop it here</label><input id="file" type="file" accept=".csv,.txt"></div>
+    <div class="samples"><p>No file? Try made-up data:</p><div class="row" id="samples"></div></div>
+    <details><summary>Settings</summary>
+      <p>Security thresholds vary by environment. These values are educational defaults, not universal detection rules.</p>
+      <div class="settings"><label>Failed logons that count as repeated<input type="number" id="failures" min="1" max="100000" value="5"></label><label>Within this many minutes<input type="number" id="minutes" min="1" max="100000" value="10"></label><label>Dates in the file<select id="dates"><option value="auto">Work it out</option><option value="day">Day first (28/12)</option><option value="month">Month first (12/28)</option></select></label></div>
+      <div class="row"><button type="button" id="reset">Reset defaults</button></div>
+    </details>
+    <div id="status" class="status" role="status"></div>
+  </section>
+  <div id="results" hidden>
+    <section aria-labelledby="over-title"><h2 id="over-title">Overview</h2><div id="overview"></div></section>
+    <section class="verdict" aria-labelledby="find-title">
+      <div><h2 id="find-title">Worth investigating</h2><p class="big" id="level"></p><p>A detection is a reason to look, not proof that an attacker is there.</p></div>
+      <div id="receipt"></div>
+    </section>
+    <section aria-label="Findings"><div class="filters"><label>Event ID<select id="f-id"></select></label><label>Account<select id="f-account"></select></label><label>Priority<select id="f-sev"></select></label><label>Source IP<select id="f-ip"></select></label><label>Event type<select id="f-type"></select></label><label>Search<input id="f-text" type="search"></label></div><div id="findings"></div></section>
+    <section aria-label="Administrative activity"><h2>Administrative and privilege activity</h2><p>Shown side by side so you can compare them. This does not mean they are linked.</p><div id="admin"></div></section><section class="two" id="charts" aria-label="Counts"></section><section aria-label="Events"><h2>All events, oldest first</h2><div id="events-table"></div></section>
+  </div>
+  <section aria-label="Help">
+    <details><summary>How to export your events</summary>
+      <ol><li>Open Event Viewer as administrator, then Windows Logs, Security.</li><li>Choose Filter Current Log and enter: 1102,4624,4625,4688,4720,4726,4728,4732</li><li>Choose Save Filtered Log File As, and pick CSV as the type.</li><li>Open that file here.</li></ol>
+      <p>Windows must be set to English, because the accounts are read from the event text. Process events (4688) only appear if process auditing is turned on.</p></details>
+    <details><summary>How to think like a SOC analyst</summary>
+      <ol><li>Identify the event.</li><li>Understand what happened.</li><li>Find the affected user or system.</li><li>Decide whether it was expected.</li><li>Look for related events.</li><li>Connect logons with privilege changes.</li><li>Gather more evidence.</li><li>Decide whether to escalate.</li></ol>
+      <p class="quote">One security event rarely tells the entire story. Analysts build context by correlating multiple events.</p></details>
+    <details><summary>What the event numbers mean</summary><div id="learn"></div></details>
+    <details><summary>What it cannot do</summary>
+      <p>An event number cannot tell you what someone intended. Not every event has a source address. A missing event does not prove that nothing happened: it may not have been recorded. This does not replace a SIEM or endpoint protection.</p></details>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Educational SOC triage tool. Findings show activity that may deserve investigation and do not prove malicious behaviour. Only analyse logs from systems you own or are authorised to investigate.</p></div></footer>
+<script src="csv.js"></script><script src="engine.js"></script><script src="samples.js"></script><script src="ui.js"></script><script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+Keywords,Date and Time,Source,Event ID,Task Category
+Audit Success,12/28/2026 9:17:55 AM,Microsoft-Windows-Security-Auditing,4732,Security Group Management,"A member was added to a security-enabled local group.
+
+Subject:
+	Security ID:		LAB-PC01\it-admin
+	Account Name:		it-admin
+	Account Domain:		LAB-PC01
+	Logon ID:		0x3E7
+
+Member:
+	Security ID:		LAB-PC01\yusuf
+	Account Name:		-
+
+Group:
+	Security ID:		BUILTIN\Users
+	Group Name:		Users
+	Group Domain:		Builtin
+"
+Audit Success,12/28/2026 8:47:55 AM,Microsoft-Windows-Security-Auditing,4688,Process Creation,"A new process has been created.
+
+Creator Subject:
+	Security ID:		LAB-PC01\yusuf
+	Account Name:		yusuf
+
+Process Information:
+	New Process ID:		0x1a2c
+	New Process Name:	C:\Windows\System32\notepad.exe
+	Creator Process Name:	C:\Windows\explorer.exe
+	Process Command Line:	notepad.exe notes.txt
+"
+Audit Success,12/28/2026 8:45:55 AM,Microsoft-Windows-Security-Auditing,4624,Logon,"An account was successfully logged on.
+
+Subject:
+	Security ID:		LAB-PC01\LAB-PC01$
+	Account Name:		LAB-PC01$
+	Account Domain:		LAB-PC01
+	Logon ID:		0x3E7
+
+Logon Information:
+	Logon Type:		3
+
+New Logon:
+	Security ID:		LAB-PC01\yusuf
+	Account Name:		yusuf
+	Account Domain:		LAB-PC01
+
+Network Information:
+	Workstation Name:	LAB-PC03
+	Source Network Address:	192.168.50.22
+	Source Port:		50123
+"
+Audit Success,12/28/2026 8:30:55 AM,Microsoft-Windows-Security-Auditing,4624,Logon,"An account was successfully logged on.
+
+Subject:
+	Security ID:		LAB-PC01\LAB-PC01$
+	Account Name:		LAB-PC01$
+	Account Domain:		LAB-PC01
+	Logon ID:		0x3E7
+
+Logon Information:
+	Logon Type:		5
+
+New Logon:
+	Security ID:		LAB-PC01\svc-backup
+	Account Name:		svc-backup
+	Account Domain:		LAB-PC01
+
+Network Information:
+	Workstation Name:	LAB-SRV01
+	Source Network Address:	192.168.50.5
+	Source Port:		50123
+"
+Audit Success,12/28/2026 8:10:55 AM,Microsoft-Windows-Security-Auditing,4624,Logon,"An account was successfully logged on.
+
+Subject:
+	Security ID:		LAB-PC01\LAB-PC01$
+	Account Name:		LAB-PC01$
+	Account Domain:		LAB-PC01
+	Logon ID:		0x3E7
+
+Logon Information:
+	Logon Type:		3
+
+New Logon:
+	Security ID:		LAB-PC01\mona
+	Account Name:		mona
+	Account Domain:		LAB-PC01
+
+Network Information:
+	Workstation Name:	LAB-PC02
+	Source Network Address:	192.168.50.21
+	Source Port:		50123
+"
+Audit Failure,12/28/2026 8:10:40 AM,Microsoft-Windows-Security-Auditing,4625,Logon,"An account failed to log on.
+
+Subject:
+	Security ID:		NULL SID
+	Account Name:		-
+	Account Domain:		-
+
+Logon Type:			3
+
+Account For Which Logon Failed:
+	Security ID:		NULL SID
+	Account Name:		mona
+	Account Domain:		LAB-PC01
+
+Failure Information:
+	Failure Reason:		Unknown user name or bad password.
+
+Network Information:
+	Workstation Name:	LAB-PC02
+	Source Network Address:	192.168.50.21
+	Source Port:		50123
+"
+Audit Success,12/28/2026 8:00:40 AM,Microsoft-Windows-Security-Auditing,4688,Process Creation,"A new process has been created.
+
+Creator Subject:
+	Security ID:		LAB-PC01\mona
+	Account Name:		mona
+
+Process Information:
+	New Process ID:		0x1a2c
+	New Process Name:	C:\Program Files\Browser\browser.exe
+	Creator Process Name:	C:\Windows\explorer.exe
+	Process Command Line:	browser.exe
+"
+Audit Success,12/28/2026 8:00:00 AM,Microsoft-Windows-Security-Auditing,4624,Logon,"An account was successfully logged on.
+
+Subject:
+	Security ID:		LAB-PC01\LAB-PC01$
+	Account Name:		LAB-PC01$
+	Account Domain:		LAB-PC01
+	Logon ID:		0x3E7
+
+Logon Information:
+	Logon Type:		3
+
+New Logon:
+	Security ID:		LAB-PC01\mona
+	Account Name:		mona
+	Account Domain:		LAB-PC01
+
+Network Information:
+	Workstation Name:	LAB-PC02
+	Source Network Address:	192.168.50.21
+	Source Port:		50123
+"
