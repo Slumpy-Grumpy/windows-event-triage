@@ -35,4 +35,4 @@ Then export the log and open it in the tool.
 - It is one PC and one simple pattern. Slow guessing, or one password tried on many accounts, was not tested.
 - The rules were run directly on the file with Node, using the same code as the web page.
 
-The log is not included, because it holds private details. The test was done with the help of an AI assistant.
+The log is not included, because it holds private details.
